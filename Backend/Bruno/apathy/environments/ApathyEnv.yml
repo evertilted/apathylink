@@ -1,0 +1,5 @@
+name: ApathyEnv
+variables:
+  - name: api
+    value: https://localhost:7105/api
+    description: ""
