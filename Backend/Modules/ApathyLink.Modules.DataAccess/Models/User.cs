@@ -2,7 +2,7 @@
 {
     public class User
     {
-        public int ID { get; set; }
+        public Guid ID { get; set; } = Guid.CreateVersion7();
 
         public string? Name { get; set; }
 

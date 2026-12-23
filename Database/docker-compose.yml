@@ -1,7 +1,9 @@
+name: apathy-stack
+
 services:
   db:
     image: postgres:19
-    container_name: apathy_database
+    container_name: apathy-database
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -19,7 +21,7 @@ services:
 
   migrator:
     image: postgres:19
-    container_name: apathy_database_migrator
+    container_name: apathy-database-migrator
     depends_on:
       db:
         condition: service_healthy

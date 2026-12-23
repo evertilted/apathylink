@@ -9,6 +9,7 @@ namespace ApathyLink.Modules.Users
         public static IServiceCollection AddModuleUsers(this IServiceCollection services)
         {
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IPasswordHasherService, PasswordHasherService>();
             return services;
         }
     }

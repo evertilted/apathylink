@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Modules\ApathyLink.Modules.Users\ApathyLink.Modules.Users.csproj" />
     <ProjectReference Include="..\Modules\ApathyLink.Modules.DataAccess\ApathyLink.Modules.DataAccess.csproj" />
+    <ProjectReference Include="..\Modules\ApathyLink.Modules.Users\ApathyLink.Modules.Users.csproj" />
   </ItemGroup>
 </Project>

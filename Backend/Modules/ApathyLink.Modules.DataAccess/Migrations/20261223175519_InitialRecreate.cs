@@ -1,12 +1,12 @@
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace ApathyLink.Modules.DataAccess.Migrations;
 
 /// <inheritdoc />
-public partial class _20261219100207_InitialCreate : Migration
+public partial class _20261223175519_InitialRecreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,8 +15,7 @@ public partial class _20261219100207_InitialCreate : Migration
             name: "Users",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
                 Name = table.Column<string>(type: "text", nullable: true),
                 Nickname = table.Column<string>(type: "text", nullable: true),
                 PasswordHash = table.Column<string>(type: "text", nullable: false)

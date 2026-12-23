@@ -25,8 +25,8 @@ namespace ApathyLink.Controllers
         /// Get exact user by their ID
         /// </summary>
         /// <param name="id">User's ID</param>
-        [HttpGet("{id:int}")]
-        public async Task<IActionResult> GetByID(int id)
+        [HttpGet("{id:Guid}")]
+        public async Task<IActionResult> GetByID(Guid id)
         {
             UserInfoDTO? user = await _userService.GetByID(id);
             return user is null
@@ -41,7 +41,7 @@ namespace ApathyLink.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] UserCreateDTO userData)
         {
-            int id = await _userService.Create(userData);
+            Guid id = await _userService.Create(userData);
             return CreatedAtAction(nameof(GetByID), new { id }, id);
         }
 
@@ -50,8 +50,8 @@ namespace ApathyLink.Controllers
         /// </summary>
         /// <param name="id">User's ID</param>
         /// <param name="userData">New data</param>
-        [HttpPatch("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] UserUpdateDTO userData)
+        [HttpPatch("{id:Guid}")]
+        public async Task<IActionResult> Update(Guid id, [FromBody] UserUpdateDTO userData)
         {
             bool result = await _userService.Update(id, userData);
             return result
@@ -63,8 +63,8 @@ namespace ApathyLink.Controllers
         /// Delete an existing user
         /// </summary>
         /// <param name="id">User's ID</param>
-        [HttpDelete("{id:int}")]
-        public async Task<IActionResult> Delete(int id)
+        [HttpDelete("{id:Guid}")]
+        public async Task<IActionResult> Delete(Guid id)
         {
             bool result = await _userService.Delete(id);
             return result

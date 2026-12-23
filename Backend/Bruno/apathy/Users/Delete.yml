@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{api}}/users/1"
+  url: "{{api}}/users/01a2a45e-f7bb-7406-bb7d-60e9fc00572a"
   auth: inherit
 
 settings:

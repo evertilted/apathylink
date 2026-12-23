@@ -2,22 +2,23 @@
 using ApathyLink.Modules.DataAccess.Models;
 using ApathyLink.Modules.Users.Contracts;
 using ApathyLink.Modules.Users.DTO;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace ApathyLink.Modules.Users.Implementations
 {
     /// <summary>
-    /// Implementation of the contract <see cref="IUserService"/>
+    /// The service for managing users
     /// </summary>
     internal class UserService : IUserService
     {
         private readonly DataContext _dataContext;
+        private readonly IPasswordHasherService _hasher;
 
-        private PasswordHasher<object> Hasher
-             => field ??= new PasswordHasher<object>();
-
-        public UserService(DataContext dataContext) => _dataContext = dataContext;
+        public UserService(DataContext dataContext, IPasswordHasherService hasher)
+        {
+            _dataContext = dataContext;
+            _hasher = hasher;
+        }
 
         /// <inheritdoc/>
         public async Task<IReadOnlyList<UserInfoDTO>> Get()
@@ -34,7 +35,7 @@ namespace ApathyLink.Modules.Users.Implementations
         }
 
         /// <inheritdoc/>
-        public async Task<UserInfoDTO?> GetByID(int id)
+        public async Task<UserInfoDTO?> GetByID(Guid id)
         {
             return await _dataContext.Users
                 .AsNoTracking()
@@ -49,15 +50,13 @@ namespace ApathyLink.Modules.Users.Implementations
         }
 
         /// <inheritdoc/>
-        public async Task<int> Create(UserCreateDTO userData)
+        public async Task<Guid> Create(UserCreateDTO userData)
         {
-            var hasher = new PasswordHasher<object>();
-
             var user = new User()
             {
                 Name = userData.Name,
                 Nickname = userData.Nickname,
-                PasswordHash = Hasher.HashPassword(null!, userData.Password)
+                PasswordHash = _hasher.Hash(userData.Password)
             };
 
             _dataContext.Users.Add(user);
@@ -67,7 +66,7 @@ namespace ApathyLink.Modules.Users.Implementations
         }
 
         /// <inheritdoc/>
-        public async Task<bool> Update(int id, UserUpdateDTO userData)
+        public async Task<bool> Update(Guid id, UserUpdateDTO userData)
         {
             User? user = await _dataContext.Users.FindAsync(id);
 
@@ -80,7 +79,7 @@ namespace ApathyLink.Modules.Users.Implementations
             user.Nickname = userData.Nickname;
             if (!string.IsNullOrEmpty(userData.Password))
             {
-                user.PasswordHash = Hasher.HashPassword(null!, userData.Password);
+                user.PasswordHash = _hasher.Hash(userData.Password);
             }
             
             await _dataContext.SaveChangesAsync();
@@ -89,7 +88,7 @@ namespace ApathyLink.Modules.Users.Implementations
         }
 
         /// <inheritdoc/>
-        public async Task<bool> Delete(int id)
+        public async Task<bool> Delete(Guid id)
         {
             User? user = await _dataContext.Users.FindAsync(id);
             if (user == null)

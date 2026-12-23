@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Modules/">
+    <Project Path="Modules/ApathyLink.Modules.DataAccess/ApathyLink.Modules.DataAccess.csproj" />
+    <Project Path="Modules/ApathyLink.Modules.Users/ApathyLink.Modules.Users.csproj" />
+  </Folder>
+  <Folder Name="/Server/">
+    <Project Path="Server/ApathyLink.csproj" />
+  </Folder>
+</Solution>

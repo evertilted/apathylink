@@ -5,12 +5,12 @@ info:
 
 http:
   method: PATCH
-  url: "{{api}}/users/1"
+  url: "{{api}}/users/01a2a45e-f7bb-7406-bb7d-60e9fc00572a"
   body:
     type: json
     data: |-
       {
-        "Name": "Max",
+        "Name": "Maxel",
         "Nickname": "tilt517",
         "Password": "testlol7"
       }
