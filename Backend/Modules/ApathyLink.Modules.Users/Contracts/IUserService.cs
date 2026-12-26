@@ -14,11 +14,11 @@ namespace ApathyLink.Modules.Users.Contracts
         Task<IReadOnlyList<UserInfoDTO>> Get();
 
         /// <summary>
-        /// Get a user by their ID
+        /// Get a user by their id
         /// </summary>
-        /// <param name="id">User's ID</param>
+        /// <param name="id">User's id</param>
         /// <returns>The user if exists; null otherwise</returns>
-        Task<UserInfoDTO?> GetByID(Guid id);
+        Task<UserInfoDTO?> GetById(Guid id);
 
         /// <summary>
         /// Create a new user
@@ -30,13 +30,13 @@ namespace ApathyLink.Modules.Users.Contracts
         /// <summary>
         /// Update an existing user
         /// </summary>
-        /// <param name="id">User's ID</param>
+        /// <param name="id">User's id</param>
         /// <param name="userData">User's data</param>
         /// <returns>True if any data has been updated; false otherwise</returns>
         Task<bool> Update(Guid id, UserUpdateDTO userData);
 
         /// <summary>
-        /// Delete a user by their ID
+        /// Delete a user by their id
         /// </summary>
         /// <param name="id">User's ID</param>
         /// <returns>True if deleted successfully; false otherwise</returns>

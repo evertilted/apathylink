@@ -1,5 +1,9 @@
 name: ApathyEnv
 variables:
-  - name: api
+  - name: backendApi
     value: https://localhost:7105/api
+  - name: kcRealmApathy
+    value: http://localhost:8080/realms/apathy-web
+  - secret: true
+    name: KC_CLIENT_SECRET
     description: ""

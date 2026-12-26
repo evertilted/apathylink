@@ -16,7 +16,7 @@ partial class DataContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261223175519_InitialRecreate";
+    public override string LastMigrationId => "20261226131345_KeycloakIntegration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -29,21 +29,17 @@ partial class DataContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("ApathyLink.Modules.DataAccess.Models.User", b =>
             {
-                b.Property<Guid>("ID")
-                    .ValueGeneratedOnAdd()
+                b.Property<Guid>("Id")
                     .HasColumnType("uuid");
 
-                b.Property<string>("Name")
+                b.Property<string>("Login")
+                    .IsRequired()
                     .HasColumnType("text");
 
                 b.Property<string>("Nickname")
                     .HasColumnType("text");
 
-                b.Property<string>("PasswordHash")
-                    .IsRequired()
-                    .HasColumnType("text");
-
-                b.HasKey("ID");
+                b.HasKey("Id");
 
                 b.ToTable("Users");
             });

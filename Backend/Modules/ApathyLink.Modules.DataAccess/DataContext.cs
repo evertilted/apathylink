@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ApathyLink.Modules.DataAccess.Models;
+using ApathyLink.Modules.DataAccess.Configurations;
 
 namespace ApathyLink.Modules.DataAccess
 {
@@ -11,7 +12,7 @@ namespace ApathyLink.Modules.DataAccess
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<User>().ToTable("Users");
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
     }
 }

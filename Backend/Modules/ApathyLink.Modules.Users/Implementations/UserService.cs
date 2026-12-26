@@ -12,12 +12,10 @@ namespace ApathyLink.Modules.Users.Implementations
     internal class UserService : IUserService
     {
         private readonly DataContext _dataContext;
-        private readonly IPasswordHasherService _hasher;
 
-        public UserService(DataContext dataContext, IPasswordHasherService hasher)
+        public UserService(DataContext dataContext)
         {
             _dataContext = dataContext;
-            _hasher = hasher;
         }
 
         /// <inheritdoc/>
@@ -27,23 +25,23 @@ namespace ApathyLink.Modules.Users.Implementations
                 .AsNoTracking()
                 .Select(u => new UserInfoDTO()
                 {
-                    ID = u.ID,
-                    Name = u.Name,
+                    Id = u.Id,
+                    Login = u.Login,
                     Nickname = u.Nickname
                 })
                 .ToListAsync();
         }
 
         /// <inheritdoc/>
-        public async Task<UserInfoDTO?> GetByID(Guid id)
+        public async Task<UserInfoDTO?> GetById(Guid id)
         {
             return await _dataContext.Users
                 .AsNoTracking()
-                .Where(u => u.ID == id)
+                .Where(u => u.Id == id)
                 .Select(u => new UserInfoDTO()
                 {
-                    ID = u.ID,
-                    Name = u.Name,
+                    Id = u.Id,
+                    Login = u.Login,
                     Nickname = u.Nickname
                 })
                 .SingleOrDefaultAsync();
@@ -54,15 +52,22 @@ namespace ApathyLink.Modules.Users.Implementations
         {
             var user = new User()
             {
-                Name = userData.Name,
-                Nickname = userData.Nickname,
-                PasswordHash = _hasher.Hash(userData.Password)
+                Id = userData.Id,
+                Login = userData.Login,
+                Nickname = userData.Nickname
             };
 
-            _dataContext.Users.Add(user);
-            await _dataContext.SaveChangesAsync();
-
-            return user.ID;
+            try
+            {
+                _dataContext.Users.Add(user);
+                await _dataContext.SaveChangesAsync();
+                return user.Id;
+            }
+            catch (DbUpdateException e) when (e.InnerException is Npgsql.PostgresException { SqlState: "23505" })
+            {
+                _dataContext.Entry(user).State = EntityState.Detached;
+                return user.Id;
+            }
         }
 
         /// <inheritdoc/>
@@ -75,15 +80,9 @@ namespace ApathyLink.Modules.Users.Implementations
                 return false;
             }
 
-            user.Name = userData.Name;
             user.Nickname = userData.Nickname;
-            if (!string.IsNullOrEmpty(userData.Password))
-            {
-                user.PasswordHash = _hasher.Hash(userData.Password);
-            }
             
             await _dataContext.SaveChangesAsync();
-
             return true;
         }
 
@@ -96,10 +95,17 @@ namespace ApathyLink.Modules.Users.Implementations
                 return false;
             }
 
-            _dataContext.Users.Remove(user);
-            await _dataContext.SaveChangesAsync();
-
-            return true;
+            try
+            {
+                _dataContext.Users.Remove(user);
+                await _dataContext.SaveChangesAsync();
+                return true;
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                _dataContext.Entry(user).State = EntityState.Detached;
+                return false;
+            }
         }
     }
 }

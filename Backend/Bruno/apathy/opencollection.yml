@@ -2,6 +2,39 @@ opencollection: 1.0.0
 
 info:
   name: apathy
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  auth:
+    type: oauth2
+    flow: authorization_code
+    authorizationUrl: http://localhost:8080/realms/apathy-web/protocol/openid-connect/auth
+    accessTokenUrl: http://localhost:8080/realms/apathy-web/protocol/openid-connect/token
+    refreshTokenUrl: http://localhost:8080/realms/apathy-web/protocol/openid-connect/token
+    callbackUrl: http://localhost:3000/*
+    credentials:
+      clientId: apathy-client
+      clientSecret: "{{KC_CLIENT_SECRET}}"
+      placement: basic_auth_header
+    pkce: {}
+    tokenConfig:
+      id: user
+      placement:
+        header: Bearer
+      source: access_token
+    settings:
+      autoFetchToken: true
+      autoRefreshToken: true
 bundled: false
 extensions:
   bruno:

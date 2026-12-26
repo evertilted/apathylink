@@ -1,11 +1,11 @@
 info:
   name: Delete
   type: http
-  seq: 5
+  seq: 4
 
 http:
   method: DELETE
-  url: "{{api}}/users/01a2a45e-f7bb-7406-bb7d-60e9fc00572a"
+  url: "{{backendApi}}/users/<id>"
   auth: inherit
 
 settings:

@@ -1,5 +1,6 @@
 ﻿using ApathyLink.Modules.Users.Contracts;
 using ApathyLink.Modules.Users.DTO;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ApathyLink.Controllers
@@ -15,6 +16,7 @@ namespace ApathyLink.Controllers
         /// Get a list of all users
         /// </summary>
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> Get()
         {
             IReadOnlyList<UserInfoDTO> users = await _userService.Get();
@@ -26,23 +28,13 @@ namespace ApathyLink.Controllers
         /// </summary>
         /// <param name="id">User's ID</param>
         [HttpGet("{id:Guid}")]
+        [Authorize]
         public async Task<IActionResult> GetByID(Guid id)
         {
-            UserInfoDTO? user = await _userService.GetByID(id);
+            UserInfoDTO? user = await _userService.GetById(id);
             return user is null
                 ? NotFound()
                 : Ok(user);
-        }
-
-        /// <summary>
-        /// Creates a user
-        /// </summary>
-        /// <param name="userData">Data to create a user from</param>
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] UserCreateDTO userData)
-        {
-            Guid id = await _userService.Create(userData);
-            return CreatedAtAction(nameof(GetByID), new { id }, id);
         }
 
         /// <summary>
@@ -51,6 +43,7 @@ namespace ApathyLink.Controllers
         /// <param name="id">User's ID</param>
         /// <param name="userData">New data</param>
         [HttpPatch("{id:Guid}")]
+        [Authorize]
         public async Task<IActionResult> Update(Guid id, [FromBody] UserUpdateDTO userData)
         {
             bool result = await _userService.Update(id, userData);
@@ -64,6 +57,7 @@ namespace ApathyLink.Controllers
         /// </summary>
         /// <param name="id">User's ID</param>
         [HttpDelete("{id:Guid}")]
+        [Authorize]
         public async Task<IActionResult> Delete(Guid id)
         {
             bool result = await _userService.Delete(id);

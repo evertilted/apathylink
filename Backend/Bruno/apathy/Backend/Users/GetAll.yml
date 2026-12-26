@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{api}}/users"
+  url: "{{backendApi}}/users"
   auth: inherit
 
 settings:

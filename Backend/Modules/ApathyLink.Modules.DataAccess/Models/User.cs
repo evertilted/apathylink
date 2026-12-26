@@ -2,12 +2,8 @@
 {
     public class User
     {
-        public Guid ID { get; set; } = Guid.CreateVersion7();
-
-        public string? Name { get; set; }
-
+        public required Guid Id { get; set; }
+        public required string Login { get; set; }
         public string? Nickname { get; set; }
-
-        public required string PasswordHash { get; set; }
     }
 }

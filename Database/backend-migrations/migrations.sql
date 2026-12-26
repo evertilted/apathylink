@@ -38,3 +38,35 @@ BEGIN
 END $EF$;
 COMMIT;
 
+START TRANSACTION;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261226131345_KeycloakIntegration') THEN
+    ALTER TABLE "Users" DROP COLUMN "Name";
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261226131345_KeycloakIntegration') THEN
+    ALTER TABLE "Users" RENAME COLUMN "ID" TO "Id";
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261226131345_KeycloakIntegration') THEN
+    ALTER TABLE "Users" RENAME COLUMN "PasswordHash" TO "Login";
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261226131345_KeycloakIntegration') THEN
+    INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+    VALUES ('20261226131345_KeycloakIntegration', '11.0.1');
+    END IF;
+END $EF$;
+COMMIT;
+
