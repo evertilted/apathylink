@@ -2,6 +2,7 @@ using ApathyLink.Middleware;
 using ApathyLink.Modules.DataAccess;
 using ApathyLink.Modules.Users;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 namespace ApathyLink
 {
@@ -26,16 +27,22 @@ namespace ApathyLink
                      .AddJwtBearer(options =>
                      {
                          options.Authority = "http://localhost:8080/realms/apathy-web";
-                         options.Audience = "apathy-client";
+                         options.TokenValidationParameters = new TokenValidationParameters()
+                         {
+                             ValidAudiences = [ "apathy-secret", "apathy-public" ]
+                         };
                          options.MapInboundClaims = false;
-                         options.RequireHttpsMetadata = false;
+                         options.RequireHttpsMetadata =  false;
                      });
 
                 var app = builder.Build();
 
                 // Configure the HTTP request pipeline.
-
-                app.UseHttpsRedirection();
+                if (!app.Environment.IsDevelopment())
+                {
+                    app.UseHsts();
+                    app.UseHttpsRedirection();
+                }
 
                 app.UseAuthentication();
                 app.UseAuthorization();

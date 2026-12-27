@@ -23,7 +23,7 @@ request:
     refreshTokenUrl: http://localhost:8080/realms/apathy-web/protocol/openid-connect/token
     callbackUrl: http://localhost:3000/*
     credentials:
-      clientId: apathy-client
+      clientId: apathy-secret
       clientSecret: "{{KC_CLIENT_SECRET}}"
       placement: basic_auth_header
     pkce: {}

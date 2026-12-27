@@ -1,9 +1,6 @@
 # Secrets
 .env*
 
-# Dependencies
-node_modules
-
 # OS files
 .DS_Store
 Thumbs.db
@@ -11,8 +8,16 @@ Thumbs.db
 # Database
 /Database/pgdata/
 
-# .NET
+# Backend
 .vs/
-bin/
-obj/
-*.user
+/Backend/**/bin/
+/Backend/**/obj/
+**.user
+
+# Frontend
+node_modules/
+/Frontend/Web/Apathy-Web/.angular/
+/Frontend/Web/Apathy-Web/dist/
+/Frontend/Web/Apathy-Web/tmp/
+/Frontend/Web/Apathy-Web/out-tsc/
+/Frontend/Web/Apathy-Web/bazel-out/
