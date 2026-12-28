@@ -16,7 +16,7 @@ partial class DataContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226131345_KeycloakIntegration";
+    public override string LastMigrationId => "20261228155813_SeparateKeycloakGuidAndBackendGuidV7";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -32,6 +32,9 @@ partial class DataContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("Id")
                     .HasColumnType("uuid");
 
+                b.Property<Guid>("KeycloakId")
+                    .HasColumnType("uuid");
+
                 b.Property<string>("Login")
                     .IsRequired()
                     .HasColumnType("text");
@@ -40,6 +43,9 @@ partial class DataContextModelSnapshot : ModelSnapshot
                     .HasColumnType("text");
 
                 b.HasKey("Id");
+
+                b.HasIndex("KeycloakId")
+                    .IsUnique();
 
                 b.ToTable("Users");
             });

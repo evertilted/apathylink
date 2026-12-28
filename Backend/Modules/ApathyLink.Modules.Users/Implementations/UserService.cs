@@ -48,11 +48,19 @@ namespace ApathyLink.Modules.Users.Implementations
         }
 
         /// <inheritdoc/>
+        public async Task<bool> IsKeycloakIdRegistered(Guid keycloakId)
+        {
+            return await _dataContext.Users
+                .AsNoTracking()
+                .AnyAsync(u => u.KeycloakId == keycloakId);
+        }
+
+        /// <inheritdoc/>
         public async Task<Guid> Create(UserCreateDTO userData)
         {
             var user = new User()
             {
-                Id = userData.Id,
+                KeycloakId = userData.KeycloakId,
                 Login = userData.Login,
                 Nickname = userData.Nickname
             };

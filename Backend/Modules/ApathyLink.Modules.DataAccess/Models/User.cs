@@ -2,7 +2,8 @@
 {
     public class User
     {
-        public required Guid Id { get; set; }
+        public Guid Id { get; private set; } = Guid.CreateVersion7();
+        public required Guid KeycloakId { get; set; }
         public required string Login { get; set; }
         public string? Nickname { get; set; }
     }

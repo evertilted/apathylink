@@ -7,6 +7,7 @@ namespace ApathyLink.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -16,7 +17,6 @@ namespace ApathyLink.Controllers
         /// Get a list of all users
         /// </summary>
         [HttpGet]
-        [Authorize]
         public async Task<IActionResult> Get()
         {
             IReadOnlyList<UserInfoDTO> users = await _userService.Get();
@@ -28,7 +28,6 @@ namespace ApathyLink.Controllers
         /// </summary>
         /// <param name="id">User's ID</param>
         [HttpGet("{id:Guid}")]
-        [Authorize]
         public async Task<IActionResult> GetByID(Guid id)
         {
             UserInfoDTO? user = await _userService.GetById(id);
@@ -43,7 +42,6 @@ namespace ApathyLink.Controllers
         /// <param name="id">User's ID</param>
         /// <param name="userData">New data</param>
         [HttpPatch("{id:Guid}")]
-        [Authorize]
         public async Task<IActionResult> Update(Guid id, [FromBody] UserUpdateDTO userData)
         {
             bool result = await _userService.Update(id, userData);
@@ -57,7 +55,6 @@ namespace ApathyLink.Controllers
         /// </summary>
         /// <param name="id">User's ID</param>
         [HttpDelete("{id:Guid}")]
-        [Authorize]
         public async Task<IActionResult> Delete(Guid id)
         {
             bool result = await _userService.Delete(id);

@@ -12,7 +12,12 @@ namespace ApathyLink.Modules.DataAccess.Configurations
 
             builder.HasKey(u => u.Id);
             builder.Property(u => u.Id)
-                .ValueGeneratedNever(); // the guid is retrieved from Keycloak
+                .ValueGeneratedNever();
+
+            builder.HasIndex(u => u.KeycloakId)
+                .IsUnique();
+            builder.Property(u => u.KeycloakId)
+                .IsRequired();
         }
     }
 }

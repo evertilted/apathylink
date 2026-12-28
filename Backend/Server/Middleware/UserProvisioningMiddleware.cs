@@ -1,5 +1,5 @@
 ﻿using ApathyLink.Modules.Users.Contracts;
-using Microsoft.AspNetCore.Authorization;
+using ApathyLink.Modules.Users.DTO;
 using System.Security.Claims;
 
 namespace ApathyLink.Middleware
@@ -22,7 +22,7 @@ namespace ApathyLink.Middleware
             {
                 ClaimsPrincipal claims = httpContext.User;
 
-                bool guid = Guid.TryParse(claims.FindFirstValue("sub"), out Guid userId);
+                bool guid = Guid.TryParse(claims.FindFirstValue("sub"), out Guid keycloakId);
                 string login = claims.FindFirstValue("preferred_username") ?? string.Empty;
 
                 if (!guid ||
@@ -32,11 +32,11 @@ namespace ApathyLink.Middleware
                     return;
                 }
 
-                if (await userService.GetById(userId) == null)
+                if (await userService.IsKeycloakIdRegistered(keycloakId) == false)
                 {
-                    await userService.Create(new Modules.Users.DTO.UserCreateDTO()
+                    await userService.Create(new UserCreateDTO()
                     {
-                        Id = userId,
+                        KeycloakId = keycloakId,
                         Login = login
                     });
                 }

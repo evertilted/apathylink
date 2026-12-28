@@ -21,6 +21,13 @@ namespace ApathyLink.Modules.Users.Contracts
         Task<UserInfoDTO?> GetById(Guid id);
 
         /// <summary>
+        /// Check if a user is registered by Keycloak Id
+        /// </summary>
+        /// <param name="keycloakId">The keycloak Id</param>
+        /// <returns>True if exists; false otherwise</returns>
+        Task<bool> IsKeycloakIdRegistered(Guid keycloakId);
+
+        /// <summary>
         /// Create a new user
         /// </summary>
         /// <param name="user">New user's data</param>
